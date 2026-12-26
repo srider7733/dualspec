@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DualSpec — One Source. Human-Alive. Agent-Native.</title>
+  <meta name="description" content="Open standard (v0.1), deterministic 0–100 Agent-Readiness Score, and Interactive Living Spec studio. Paid in USDC on Base, Arbitrum, and Optimism." />
+  <link rel="canonical" href="https://srider7733.github.io/dualspec/" />
+  <meta property="og:title" content="DualSpec — Agent-Readiness Score & Living Specs" />
+  <meta property="og:description" content="Replace static docs with one interactive Living Spec for humans and clean machine manifests for AI agents." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DualSpec",
+    "applicationCategory": "DeveloperApplication",
+    "description": "Open standard v0.1, 0-100 Agent-Readiness scanner, and interactive Living Spec service powered by USDC on Base.",
+    "offers": [
+      { "@type": "Offer", "name": "Quick Fix", "price": "49", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Living Spec Launch", "price": "149", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Custom DualSpec Sprint", "price": "299", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0f1626;
+      --bg-card: rgba(17, 25, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #eef2ff;
+      --muted: #9aa7c2;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --warn: #f59e0b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 12% 0%, #10203a 0%, var(--bg) 42%), var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      scroll-behavior: smooth;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #03101d;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101a;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 16px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 560px;
+      margin: 0 0 26px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #03101d;
+      border: 0;
+    }
+    .btn-ghost {
+      background: var(--bg-elev);
+      color: var(--text);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .hero-panel h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    .score-big {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin: 10px 0 14px;
+    }
+    .score-num {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .grade-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #04101a;
+      background: var(--accent-2);
+    }
+    .bar-row { margin: 9px 0; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    /* Sections */
+    section { padding: 42px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-size: 1.7rem;
+      letter-spacing: -0.025em;
+      margin: 0 0 6px;
+    }
+    .sub { color: var(--muted); margin: 0; font-size: 0.96rem; }
+
+    /* Interactive Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+    }
+    .check-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: start;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(10, 16, 30, 0.65);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+      font-size: 0.88rem;
+    }
+    .check-item:hover { border-color: var(--border-strong); }
+    .check-item input { margin-top: 3px; accent-color: var(--accent-2); }
+    .pts {
+      color: var(--accent-2);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .pillar-tag {
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    pre {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin: 10px 0 0;
+    }
+
+    /* Pillars */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .pillar-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .pillar-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .pillar-card ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.87rem; }
+
+    /* Pricing */
+    .price-card { display: flex; flex-direction: column; }
+    .price-card.featured {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2), 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .price-num {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 8px 0 4px;
+    }
+    .price-meta {
+      font-size: 0.82rem;
+      color: var(--accent-2);
+      font-family: var(--mono);
+      margin-bottom: 12px;
+    }
+    .price-card ul {
+      padding-left: 18px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    /* Agent View */
+    .hidden { display: none !important; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .tab-btn {
+      background: var(--bg-elev);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: #03101d;
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .wallet-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 18px;
+      font-size: 0.88rem;
+    }
+    .wallet-addr {
+      font-family: var(--mono);
+      word-break: break-all;
+      color: #d1fae5;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 880px) {
+      .hero, .sim-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-mark">DS</div>
+        <span>DualSpec</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#simulator">Score Simulator</a>
+        <a href="#standard">Open Standard</a>
+        <a href="#pricing">Services</a>
+        <a href="https://github.com/srider7733/dualspec">GitHub</a>
+        <a href="https://x.com/Ca_Sp_Er_">@Ca_Sp_Er_</a>
+        <a href="./SPEC.md">SPEC.md</a>
+        <a href="./llms.txt">llms.txt</a>
+      </nav>
+      <div class="mode-switch" role="group" aria-label="View mode">
+        <button class="mode-btn active" id="btnHuman" type="button">Human View</button>
+        <button class="mode-btn" id="btnAgent" type="button">Agent View</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- AGENT VIEW (Dogfooding DualSpec!) -->
+    <section id="agentView" class="hidden" aria-label="Machine-readable Agent View">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">DualSpec v0.1 • Machine Mode</span>
+          <h2>Agent-Native Manifests</h2>
+          <p class="sub">Zero fluff. Zero DOM scraping. Inspect or fetch the exact files AI agents consume.</p>
+        </div>
+        <button class="btn btn-ghost" id="copyManifestBtn" type="button">Copy Active File</button>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-manifest="llms" type="button">/llms.txt</button>
+        <button class="tab-btn" data-manifest="spec" type="button">/spec.json</button>
+        <button class="tab-btn" data-manifest="agent" type="button">/.well-known/agent.json</button>
+      </div>
+      <pre id="agentCodeBox">Loading manifest...</pre>
+      <p class="sub" style="margin-top:12px;">Note: Opening <code>index.html</code> directly from disk? Use a local server (<code>python -m http.server</code>) or view the embedded snapshots.</p>
+    </section>
+
+    <!-- HUMAN VIEW -->
+    <div id="humanView">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Open Standard v0.1 • Ethereum / Base Agent Economy</span>
+          <h1>One Source.<br /><span class="gradient-text">Human-Alive. Agent-Native.</span></h1>
+          <p class="lead">
+            Most websites and 20-page PDF whitepapers frustrate humans and break AI agents.
+            <strong>DualSpec</strong> turns any project into an interactive <em>Living Spec</em> paired with a deterministic
+            <strong>0–100 Agent-Readiness Score</strong> (<code>llms.txt</code>, <code>spec.json</code>, x402 &amp; ERC-8004 readiness).
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#simulator">Try Live Score Simulator</a>
+            <a class="btn btn-ghost" href="#pricing">Get Audited (USDC on Base)</a>
+          </div>
+        </div>
+
+        <aside class="card hero-panel" aria-label="Live DualSpec score summary">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>Live Readiness Preview</h3>
+            <span id="heroBadgeSlot"></span>
+          </div>
+          <div class="score-big">
+            <span class="score-num" id="simScore">92</span>
+            <span style="color:var(--muted);font-weight:700;">/ 100</span>
+            <span class="grade-pill" id="simGrade">S</span>
+          </div>
+          <div id="simStatus" style="color:var(--accent-2);font-size:0.88rem;font-weight:600;margin-bottom:12px;">DualSpec Native</div>
+          <div id="pillarBars"></div>
+        </aside>
+      </section>
+
+      <section id="leaderboard">
+        <div class="section-head">
+          <div>
+            <h2>Public Benchmark Leaderboard (Dec 2026)</h2>
+            <p class="sub">13 live AI-agent, x402, and MCP websites measured deterministically with <code>scanner.py</code> (HTTP 200 only).</p>
+          </div>
+          <a class="btn btn-ghost" href="./benchmarks/v0.1-dec2026.json">Raw JSON</a>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <table id="benchTable" style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+            <thead>
+              <tr style="text-align:left;color:var(--muted);border-bottom:1px solid var(--border);">
+                <th style="padding:10px 8px;">#</th>
+                <th style="padding:10px 8px;">Site</th>
+                <th style="padding:10px 8px;">Score</th>
+                <th style="padding:10px 8px;">Grade</th>
+                <th style="padding:10px 8px;">Missing</th>
+              </tr>
+            </thead>
+            <tbody id="benchBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="simulator">
+        <div class="section-head">
+          <div>
+            <h2>Interactive Readiness Score &amp; Badge Generator</h2>
+            <p class="sub">Toggle any check below to see how the deterministic DualSpec v0.1 rubric scores a project—and copy your SVG badge.</p>
+          </div>
+          <button class="btn btn-ghost" id="toggleAllBtn" type="button">Reset to Typical Startup (32/100)</button>
+        </div>
+
+        <div class="sim-grid">
+          <div class="card">
+            <div class="check-list" id="checkList"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Your Embeddable SVG Badge</h3>
+            <div style="padding:18px;background:#050811;border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;" id="badgePreview"></div>
+            <label for="projectNameInput" style="display:block;font-size:0.82rem;color:var(--muted);margin:14px 0 4px;">Project Name</label>
+            <input id="projectNameInput" type="text" value="MyProject" style="width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:#050811;color:var(--text);font-family:var(--mono);" />
+            <pre id="badgeCode"></pre>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="copyBadgeBtn" type="button" style="padding:8px 14px;font-size:0.85rem;">Copy SVG</button>
+              <button class="btn btn-ghost" id="downloadBadgeBtn" type="button" style="padding:8px 14px;font-size:0.85rem;">Download .svg</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="standard">
+        <div class="section-head">
+          <div>
+            <h2>Why Builders &amp; AI Agents Adopt DualSpec</h2>
+            <p class="sub">MIT / CC0 open specification. Zero lock-in, zero tracking pixels, zero-dependency Python scanner.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card pillar-card">
+            <h3>1. Discovery &amp; Structure (45 pts)</h3>
+            <p>Give agents predictable, token-efficient entry points instead of forcing HTML scraping.</p>
+            <ul>
+              <li><code>/llms.txt</code> &amp; <code>/SPEC.md</code></li>
+              <li><code>/spec.json</code> minimal schema</li>
+              <li><code>/.well-known/agent.json</code> card</li>
+              <li>OpenAPI / JSON-LD metadata</li>
+            </ul>
+          </article>
+          <article class="card pillar-card">
+            <h3>2. Trust &amp; Commerce (35 pts)</h3>
+            <p>Make legitimacy, pricing, and autonomous payment rails unmistakable.</p>
+            <ul>
+              <li>HTTPS, canonical &amp; proof links</li>
+              <li>ERC-8004 / DID / ENS identity hints</li>
+              <li>Explicit pricing or open-source status</li>
+              <li><strong>x402</strong> / USDC on Base readiness</li>
+            </ul>
+          </article>
+          <article class="card pillar-card">
+            <h3>3. Living Spec Clarity (20 pts)</h3>
+            <p>Replace dense PDF whitepapers with an interactive 30-second human experience.</p>
+            <ul>
+              <li>Human View ↔ Agent View toggle</li>
+              <li>Interactive calculator / live preview</li>
+              <li>Scannable sections &amp; clear CTA</li>
+              <li>Self-hosted <code>scanner.py</code> verification</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h3 style="margin:0 0 6px;">Run the Open Scanner Yourself (Zero Dependencies)</h3>
+          <p class="sub">Audits any live URL in seconds and exports <code>report.json</code>, <code>audit.md</code>, starter <code>llms.txt</code>, <code>spec.json</code>, and <code>dualspec-badge.svg</code>.</p>
+          <pre>python scanner.py https://your-project.com --out ./audit-output</pre>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="section-head">
+          <div>
+            <h2>Fixed-Price Audits &amp; Living Specs</h2>
+            <p class="sub">Paid in <strong>USDC on Base</strong> (preferred — sub-cent fees), Arbitrum, or Optimism. No retainers, no surprise fees.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card price-card">
+            <h3 style="margin:0;">Quick Fix</h3>
+            <div class="price-num">$49 <span style="font-size:1rem;color:var(--muted);">USDC</span></div>
+            <div class="price-meta">24h turnaround • Best first win</div>
+            <ul>
+              <li>Full 0–100 DualSpec Readiness Audit</li>
+              <li>Drop-in <code>llms.txt</code> &amp; <code>spec.json</code></li>
+              <li>Embeddable SVG Readiness Badge</li>
+              <li>Ranked quick-win checklist</li>
+            </ul>
+            <a class="btn btn-ghost" href="#pay">Request Quick Fix</a>
+          </div>
+
+          <div class="card price-card featured">
+            <h3 style="margin:0;">Living Spec Launch</h3>
+            <div class="price-num">$149 <span style="font-size:1rem;color:var(--muted);">USDC</span></div>
+            <div class="price-meta">48h turnaround • Most popular</div>
+            <ul>
+              <li>Everything in Quick Fix</li>
+              <li>Custom 1-page Interactive Living Spec site</li>
+              <li>Live Human View ↔ Agent View toggle</li>
+              <li><code>x402</code> &amp; <code>ERC-8004</code> readiness blueprint</li>
+            </ul>
+            <a class="btn btn-primary" href="#pay">Launch Your Living Spec</a>
+          </div>
+
+          <div class="card price-card">
+            <h3 style="margin:0;">Custom DualSpec Sprint</h3>
+            <div class="price-num">$299 <span style="font-size:1rem;color:var(--muted);">USDC</span></div>
+            <div class="price-meta">72h turnaround • Full stack</div>
+            <ul>
+              <li>Everything in Living Spec Launch</li>
+              <li>OpenAPI / <code>agent.json</code> / MCP manifest</li>
+              <li>Starter <code>x402</code> pay-per-call config</li>
+              <li>Evidence-backed launch brief</li>
+            </ul>
+            <a class="btn btn-ghost" href="#pay">Book a Sprint</a>
+          </div>
+        </div>
+
+        <div class="wallet-box" id="pay">
+          <div>
+            <strong>Base / Arbitrum / Optimism (USDC Receiving Wallet):</strong><br />
+            <span class="wallet-addr" id="walletAddr">0x29CCa301Bf25F8e7640c326dB34BB32B2Ad49c0c</span>
+          </div>
+          <button class="btn btn-ghost" id="copyWalletBtn" type="button" style="padding:8px 14px;font-size:0.84rem;">Copy Address</button>
+        </div>
+        <p class="sub" style="margin-top:8px;font-size:0.82rem;">
+          Security rule: Always confirm scope and invoice ID directly before transferring funds. Never connect your wallet to claim a payment or sign unknown messages.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div><strong>DualSpec v0.1</strong> — Open Standard for Human-Alive, Agent-Native Projects.</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="https://github.com/srider7733/dualspec">GitHub</a>
+        <a href="https://x.com/Ca_Sp_Er_">@Ca_Sp_Er_</a>
+        <a href="./SPEC.md">SPEC.md</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="./spec.json">spec.json</a>
+        <a href="./.well-known/agent.json">agent.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CHECKS = [
+      { id: "llms", pillar: "Discovery", label: "/llms.txt index", pts: 8, on: true, typical: false },
+      { id: "specmd", pillar: "Discovery", label: "/SPEC.md or llms-full.txt", pts: 4, on: true, typical: false },
+      { id: "robots", pillar: "Discovery", label: "Crawlable robots.txt", pts: 4, on: true, typical: true },
+      { id: "sitemap", pillar: "Discovery", label: "Valid sitemap.xml", pts: 4, on: true, typical: true },
+      { id: "specjson", pillar: "Structure", label: "Valid /spec.json manifest", pts: 10, on: true, typical: false },
+      { id: "agentjson", pillar: "Structure", label: "/.well-known/agent.json", pts: 7, on: true, typical: false },
+      { id: "schema", pillar: "Structure", label: "OpenAPI or JSON-LD", pts: 4, on: true, typical: false },
+      { id: "semantic", pillar: "Structure", label: "Clean semantic HTML", pts: 4, on: true, typical: true },
+      { id: "https", pillar: "Trust", label: "HTTPS enabled", pts: 5, on: true, typical: true },
+      { id: "og", pillar: "Trust", label: "Canonical / OpenGraph", pts: 4, on: true, typical: true },
+      { id: "proof", pillar: "Trust", label: "Repo / docs / proof links", pts: 4, on: true, typical: false },
+      { id: "contact", pillar: "Trust", label: "Ownership & contact", pts: 4, on: true, typical: true },
+      { id: "erc8004", pillar: "Trust", label: "ERC-8004 / ENS / DID hint", pts: 3, on: false, typical: false },
+      { id: "pricing", pillar: "Commerce", label: "Clear pricing / free model", pts: 5, on: true, typical: true },
+      { id: "x402", pillar: "Commerce", label: "x402 / USDC on Base rail", pts: 6, on: true, typical: false },
+      { id: "sla", pillar: "Commerce", label: "SLA / turnaround clarity", pts: 4, on: true, typical: false },
+      { id: "prop", pillar: "Clarity", label: "<30s value proposition", pts: 6, on: true, typical: true },
+      { id: "interactive", pillar: "Clarity", label: "Interactive Living Spec", pts: 6, on: true, typical: false },
+      { id: "scan", pillar: "Clarity", label: "Scannable sections", pts: 4, on: true, typical: true },
+      { id: "cta", pillar: "Clarity", label: "Clear primary CTA", pts: 4, on: true, typical: true },
+    ];
+
+    const PILLAR_MAX = { Discovery: 20, Structure: 25, Trust: 20, Commerce: 15, Clarity: 20 };
+
+    const FALLBACK_MANIFESTS = {
+      llms: `# DualSpec\n\n> One Source. Human-Alive, Agent-Native.\n\n- Open Spec: /SPEC.md\n- Machine Manifest: /spec.json\n- Agent Card: /.well-known/agent.json\n- Services: Quick Fix $49 | Living Spec $149 | Sprint $299 (USDC on Base)`,
+      spec: JSON.stringify({
+        dualspec: "0.1.0",
+        name: "DualSpec",
+        tagline: "One Source. Human-Alive, Agent-Native.",
+        commerce: { model: "fixed", currency: "USDC", networks: ["base", "arbitrum", "optimism"] }
+      }, null, 2),
+      agent: JSON.stringify({
+        name: "DualSpec",
+        version: "0.1.0",
+        spec: "./SPEC.md",
+        capabilities: { readiness_audit: true, living_spec_generation: true, svg_badge_generation: true }
+      }, null, 2)
+    };
+
+    function gradeFor(score) {
+      if (score >= 90) return ["S", "DualSpec Native", "#10b981"];
+      if (score >= 80) return ["A", "Agent-Ready", "#22c55e"];
+      if (score >= 65) return ["B", "Mostly Ready", "#3b82f6"];
+      if (score >= 50) return ["C", "Partial — Easy Wins Missing", "#f59e0b"];
+      if (score >= 30) return ["D", "Weak Agent Visibility", "#f97316"];
+      return ["F", "Invisible to Agents", "#ef4444"];
+    }
+
+    function escapeXml(str) {
+      return str.replace(/[<>&'"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c]));
+    }
+
+    function makeBadgeSvg(score, grade, color, name) {
+      const label = "DualSpec";
+      const val = `${score}/100 (${grade})`;
+      const lw = 76;
+      const rw = 94;
+      const tw = lw + rw;
+      const safeName = escapeXml(name || "Project");
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${tw}" height="24" role="img" aria-label="${safeName} ${label}: ${val}"><linearGradient id="ds" x2="0" y2="100%"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-opacity=".12"/></linearGradient><clipPath id="r"><rect width="${tw}" height="24" rx="5" fill="#fff"/></clipPath><g clip-path="url(#r)"><rect width="${lw}" height="24" fill="#111827"/><rect x="${lw}" width="${rw}" height="24" fill="${color}"/><rect width="${tw}" height="24" fill="url(#ds)"/></g><g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" font-weight="700"><text x="${lw / 2}" y="16">${label}</text><text x="${lw + rw / 2}" y="16">${val}</text></g></svg>`;
+    }
+
+    let showingTypical = false;
+
+    function renderChecks() {
+      const list = document.getElementById("checkList");
+      list.innerHTML = "";
+      CHECKS.forEach((c) => {
+        const label = document.createElement("label");
+        label.className = "check-item";
+        label.innerHTML = `<input type="checkbox" ${c.on ? "checked" : ""} data-id="${c.id}" />
+          <div>
+            <div><strong>${c.label}</strong> <span class="pts">+${c.pts}</span></div>
+            <div class="pillar-tag">${c.pillar}</div>
+          </div>`;
+        label.querySelector("input").addEventListener("change", (e) => {
+          c.on = e.target.checked;
+          updateScore();
+        });
+        list.appendChild(label);
+      });
+    }
+
+    let currentBadgeSvg = "";
+
+    function updateScore() {
+      const totals = { Discovery: 0, Structure: 0, Trust: 0, Commerce: 0, Clarity: 0 };
+      let total = 0;
+      CHECKS.forEach((c) => {
+        if (c.on) {
+          totals[c.pillar] += c.pts;
+          total += c.pts;
+        }
+      });
+      const [grade, status, color] = gradeFor(total);
+      document.getElementById("simScore").textContent = String(total);
+      const pill = document.getElementById("simGrade");
+      pill.textContent = grade;
+      pill.style.background = color;
+      const statusEl = document.getElementById("simStatus");
+      statusEl.textContent = status;
+      statusEl.style.color = color;
+
+      const bars = document.getElementById("pillarBars");
+      bars.innerHTML = Object.entries(PILLAR_MAX).map(([name, max]) => {
+        const pct = Math.round((totals[name] / max) * 100);
+        return `<div class="bar-row">
+          <div class="bar-label"><span>${name}</span><span>${totals[name]}/${max}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div>
+        </div>`;
+      }).join("");
+
+      const pName = document.getElementById("projectNameInput").value.trim() || "MyProject";
+      currentBadgeSvg = makeBadgeSvg(total, grade, color, pName);
+      document.getElementById("badgePreview").innerHTML = currentBadgeSvg;
+      document.getElementById("heroBadgeSlot").innerHTML = currentBadgeSvg;
+      document.getElementById("badgeCode").textContent = `![${pName} DualSpec Readiness](./dualspec-badge.svg)\n<!-- Score: ${total}/100 (${grade}) via DualSpec v0.1 -->`;
+    }
+
+    document.getElementById("projectNameInput").addEventListener("input", updateScore);
+
+    document.getElementById("toggleAllBtn").addEventListener("click", () => {
+      showingTypical = !showingTypical;
+      CHECKS.forEach((c) => { c.on = showingTypical ? c.typical : c.id !== "erc8004"; });
+      document.getElementById("toggleAllBtn").textContent = showingTypical
+        ? "Restore DualSpec Reference (97/100)"
+        : "Reset to Typical Startup (32/100)";
+      renderChecks();
+      updateScore();
+    });
+
+    function copyText(text, btn, okLabel) {
+      const old = btn.textContent;
+      navigator.clipboard?.writeText(text).then(() => {
+        btn.textContent = okLabel;
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      }).catch(() => {
+        btn.textContent = "Select & Copy";
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      });
+    }
+
+    document.getElementById("copyBadgeBtn").addEventListener("click", (e) => copyText(currentBadgeSvg, e.target, "Copied SVG!"));
+    document.getElementById("downloadBadgeBtn").addEventListener("click", () => {
+      const blob = new Blob([currentBadgeSvg], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "dualspec-badge.svg";
+      a.click();
+    });
+    document.getElementById("copyWalletBtn").addEventListener("click", (e) =>
+      copyText(document.getElementById("walletAddr").textContent.trim(), e.target, "Copied!")
+    );
+
+    // Human / Agent view switch
+    const btnHuman = document.getElementById("btnHuman");
+    const btnAgent = document.getElementById("btnAgent");
+    const humanView = document.getElementById("humanView");
+    const agentView = document.getElementById("agentView");
+
+    btnHuman.addEventListener("click", () => {
+      btnHuman.classList.add("active");
+      btnAgent.classList.remove("active");
+      humanView.classList.remove("hidden");
+      agentView.classList.add("hidden");
+    });
+
+    btnAgent.addEventListener("click", () => {
+      btnAgent.classList.add("active");
+      btnHuman.classList.remove("active");
+      agentView.classList.remove("hidden");
+      humanView.classList.add("hidden");
+      loadManifest(activeManifest);
+    });
+
+    const manifestPaths = {
+      llms: "./llms.txt",
+      spec: "./spec.json",
+      agent: "./.well-known/agent.json",
+    };
+    let activeManifest = "llms";
+
+    async function loadManifest(key) {
+      activeManifest = key;
+      const box = document.getElementById("agentCodeBox");
+      try {
+        const res = await fetch(manifestPaths[key]);
+        if (!res.ok) throw new Error("fetch failed");
+        box.textContent = await res.text();
+      } catch {
+        box.textContent = FALLBACK_MANIFESTS[key];
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        loadManifest(btn.dataset.manifest);
+      });
+    });
+
+    document.getElementById("copyManifestBtn").addEventListener("click", (e) =>
+      copyText(document.getElementById("agentCodeBox").textContent, e.target, "Copied!")
+    );
+
+    renderChecks();
+    updateScore();
+
+    const FALLBACK_BENCH = [
+      { url: "https://agent402.tools", score: 90, grade: "S", missing: ["Valid /spec.json manifest"] },
+      { url: "https://mcp.so", score: 83, grade: "A", missing: ["Valid /spec.json manifest", "Agent card (/.well-known/agent.json)"] },
+      { url: "https://x402-list.com", score: 83, grade: "A", missing: ["Valid /spec.json manifest", "Agent card (/.well-known/agent.json)"] },
+      { url: "https://kiosqai.com", score: 79, grade: "B", missing: ["llms-full.txt or SPEC.md", "Valid /spec.json manifest", "Agent card (/.well-known/agent.json)"] },
+      { url: "https://x402tools.com", score: 79, grade: "B", missing: ["llms-full.txt or SPEC.md", "Valid /spec.json manifest", "Agent card (/.well-known/agent.json)"] },
+      { url: "https://glama.ai", score: 73, grade: "B", missing: ["llms-full.txt or SPEC.md", "Valid /spec.json manifest", "Agent card", "Payment rail"] },
+      { url: "https://x402.new", score: 72, grade: "B", missing: ["5 missing signals"] },
+      { url: "https://8004build.com", score: 71, grade: "B", missing: ["4 missing signals"] },
+      { url: "https://8004scan.io", score: 71, grade: "B", missing: ["4 missing signals"] },
+      { url: "https://pulsemcp.com", score: 69, grade: "B", missing: ["5 missing signals"] },
+      { url: "https://aifimap.com", score: 65, grade: "B", missing: ["5 missing signals"] },
+      { url: "https://smithery.ai", score: 53, grade: "C", missing: ["8 missing signals"] },
+      { url: "https://8004agents.ai", score: 43, grade: "D", missing: ["11 missing signals"] }
+    ];
+
+    function renderBench(rows) {
+      const tbody = document.getElementById("benchBody");
+      tbody.innerHTML = rows.map((r, idx) => {
+        const [, , color] = gradeFor(r.score);
+        const host = r.url.replace(/^https?:\/\//, "");
+        const missText = r.missing.length <= 2 ? r.missing.join(", ") : `${r.missing.length} missing signals`;
+        return `<tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 8px;color:var(--muted);">${idx + 1}</td>
+          <td style="padding:10px 8px;"><a href="${r.url}" target="_blank" rel="noopener">${host}</a></td>
+          <td style="padding:10px 8px;font-weight:800;">${r.score}/100</td>
+          <td style="padding:10px 8px;"><span style="background:${color};color:#04101a;font-weight:800;font-size:0.78rem;padding:2px 8px;border-radius:6px;">${r.grade}</span></td>
+          <td style="padding:10px 8px;color:var(--muted);font-size:0.84rem;">${missText}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    fetch("./benchmarks/v0.1-dec2026.json")
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => renderBench(d.results || FALLBACK_BENCH))
+      .catch(() => renderBench(FALLBACK_BENCH));
+  </script>
+</body>
+</html>
