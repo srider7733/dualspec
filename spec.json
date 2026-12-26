@@ -1,0 +1,76 @@
+{
+  "dualspec": "0.1.0",
+  "name": "DualSpec",
+  "tagline": "One Source. Human-Alive, Agent-Native. Open standard and studio for Agent-Readiness Scores and Interactive Living Specs.",
+  "url": "https://srider7733.github.io/dualspec",
+  "category": "open-standard | ai-agent-tooling | web3-services",
+  "human_view": "./index.html",
+  "agent_index": "./llms.txt",
+  "spec_document": "./SPEC.md",
+  "endpoints": {
+    "docs": "./SPEC.md",
+    "scanner_cli": "./scanner.py",
+    "agent_card": "./.well-known/agent.json",
+    "api": null,
+    "openapi": null,
+    "mcp": null
+  },
+  "trust": {
+    "license": "MIT",
+    "deterministic_scoring": true,
+    "zero_tracking_badges": true,
+    "source_repo": "https://github.com/srider7733/dualspec",
+    "contact": "https://x.com/Ca_Sp_Er_",
+    "erc8004_registry": null
+  },
+  "commerce": {
+    "model": "fixed",
+    "currency": "USDC",
+    "networks": ["base", "arbitrum", "optimism"],
+    "preferred_network": "base",
+    "x402_enabled": false,
+    "x402_planned": true,
+    "receiving_wallet": "0x29CCa301Bf25F8e7640c326dB34BB32B2Ad49c0c",
+    "tiers": [
+      {
+        "name": "Quick Fix",
+        "price_usdc": 49,
+        "turnaround": "24 hours",
+        "deliverables": [
+          "Full DualSpec Readiness Audit (0-100)",
+          "Production-ready llms.txt & spec.json",
+          "Embeddable SVG Readiness Badge"
+        ]
+      },
+      {
+        "name": "Living Spec Launch",
+        "price_usdc": 149,
+        "turnaround": "48 hours",
+        "deliverables": [
+          "Everything in Quick Fix",
+          "Interactive 1-page Living Spec website",
+          "Human / Agent dual-mode toggle",
+          "x402 & ERC-8004 readiness blueprint"
+        ]
+      },
+      {
+        "name": "Custom DualSpec Sprint",
+        "price_usdc": 299,
+        "turnaround": "72 hours",
+        "deliverables": [
+          "Everything in Living Spec Launch",
+          "OpenAPI / agent.json / MCP manifest",
+          "Starter x402 payment config",
+          "Evidence-backed launch brief"
+        ]
+      }
+    ]
+  },
+  "pillars": [
+    { "id": "discovery", "name": "Discovery", "max_points": 20 },
+    { "id": "structure", "name": "Structure", "max_points": 25 },
+    { "id": "trust", "name": "Trust & Proof", "max_points": 20 },
+    { "id": "commerce", "name": "Agent Commerce", "max_points": 15 },
+    { "id": "clarity", "name": "Human Clarity", "max_points": 20 }
+  ]
+}
