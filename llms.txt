@@ -1,0 +1,31 @@
+# DualSpec
+
+> One Source. Human-Alive, Agent-Native. Open standard (v0.1), deterministic 0-100 Readiness Score, zero-dependency CLI scanner, and interactive Living Spec studio paid in USDC on Base/Arbitrum/Optimism.
+
+DualSpec helps Web3 protocols, AI agent builders, and SaaS teams replace static, agent-unfriendly docs with two synchronized faces: an interactive **Living Spec** for humans and clean machine-readable manifests (`llms.txt`, `spec.json`, `agent.json`, x402/ERC-8004 readiness) for AI agents.
+
+## Open Standard & Documentation
+
+- [DualSpec v0.1 Specification](https://srider7733.github.io/dualspec/SPEC.md): Full open standard, 5-pillar scoring rubric (0-100), grades, and minimal schema.
+- [Machine-Readable Spec](https://srider7733.github.io/dualspec/spec.json): Structured JSON describing DualSpec capabilities, trust signals, and pricing.
+- [Agent Discovery Card](https://srider7733.github.io/dualspec/.well-known/agent.json): Protocol, capabilities, and endpoint metadata for AI agents.
+- [Interactive Living Spec](https://srider7733.github.io/dualspec/): Human-readable interactive experience with live score simulator, badge generator, benchmark leaderboard, and Human/Agent view toggle.
+
+## Tools
+
+- [DualSpec CLI Scanner](https://github.com/srider7733/dualspec/blob/main/scanner.py): Zero-dependency Python 3 scanner that scores any live URL (0-100), outputs JSON + Markdown audit reports, generates starter `llms.txt` and `spec.json` files, and renders an embeddable SVG badge.
+- [Public Benchmark (13 Live Sites)](https://srider7733.github.io/dualspec/benchmarks/v0.1-dec2026.json): Reproducible December 2026 scores for 13 AI-agent, x402, and MCP websites.
+
+## Services (Fixed-Price, USDC on Base / Arbitrum / Optimism)
+
+- **Quick Fix — $49 USDC:** Verified DualSpec Readiness Audit + drop-in `llms.txt` + `spec.json` + embeddable SVG badge (24h turnaround).
+- **Living Spec Launch — $149 USDC:** Everything in Quick Fix + custom interactive single-page Living Spec site + x402 / ERC-8004 readiness blueprint (48h turnaround).
+- **Custom DualSpec Sprint — $299 USDC:** Full Living Spec + OpenAPI/MCP manifest + starter x402 payment config + human-verified reliability brief (72h turnaround).
+
+## Contact & Payment
+
+- Payment rail: USDC on Base (preferred, sub-cent gas), Arbitrum, or Optimism.
+- x402 status: Ready for per-call audit endpoint integration (in roadmap).
+- Contact: X [@Ca_Sp_Er_](https://x.com/Ca_Sp_Er_)
+- Receiving wallet (USDC on Base / Arbitrum / Optimism): `0x29CCa301Bf25F8e7640c326dB34BB32B2Ad49c0c`
+- License: MIT / CC0 open standard.
