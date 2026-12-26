@@ -1,0 +1,10 @@
+# Keep private outreach notes, raw dumps, and internal helper scripts out of the public repo
+OUTREACH_LOG.md
+OUTREACH_PACK.md
+DAY1_PLAYBOOK.md
+find_contacts.py
+batch_scan.py
+out/
+__pycache__/
+*.pyc
+.DS_Store
