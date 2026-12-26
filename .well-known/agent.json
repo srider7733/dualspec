@@ -1,0 +1,30 @@
+{
+  "name": "DualSpec",
+  "description": "Open standard (v0.1), deterministic 0-100 Agent-Readiness scanner, and interactive Living Spec studio.",
+  "version": "0.1.0",
+  "url": "https://srider7733.github.io/dualspec",
+  "spec": "./SPEC.md",
+  "llms_txt": "./llms.txt",
+  "spec_json": "./spec.json",
+  "capabilities": {
+    "readiness_audit": true,
+    "living_spec_generation": true,
+    "llms_txt_generation": true,
+    "svg_badge_generation": true,
+    "x402_readiness_blueprint": true,
+    "erc8004_card_review": true
+  },
+  "payments": {
+    "accepted_currencies": ["USDC", "ETH"],
+    "preferred_currency": "USDC",
+    "preferred_network": "base",
+    "supported_networks": ["base", "arbitrum", "optimism"],
+    "x402": false,
+    "notes": "Fixed-price service tiers starting at $49 USDC on Base/Arbitrum/Optimism (0x29CCa301Bf25F8e7640c326dB34BB32B2Ad49c0c). Never send funds without verifying the invoice/wallet address directly."
+  },
+  "contact": {
+    "x": "https://x.com/Ca_Sp_Er_",
+    "telegram": "https://t.me/YOUR-HANDLE",
+    "email": "you@example.com"
+  }
+}
