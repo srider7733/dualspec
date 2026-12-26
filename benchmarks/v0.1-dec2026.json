@@ -1,0 +1,505 @@
+{
+  "dualspec": "0.1.0",
+  "count": 13,
+  "results": [
+    {
+      "slug": "agent402_tools",
+      "url": "https://agent402.tools",
+      "name": "Agent402: let your AI act on the world, one call at a time",
+      "http_status": 200,
+      "scanned_at": "2026-12-23T17:52:01.588895+00:00",
+      "score": 90,
+      "grade": "S",
+      "status": "DualSpec Native",
+      "pillars": {
+        "discovery": {
+          "score": 20,
+          "max": 20
+        },
+        "structure": {
+          "score": 15,
+          "max": 25
+        },
+        "trust": {
+          "score": 20,
+          "max": 20
+        },
+        "commerce": {
+          "score": 15,
+          "max": 15
+        },
+        "clarity": {
+          "score": 20,
+          "max": 20
+        }
+      },
+      "missing": [
+        "Valid /spec.json manifest"
+      ]
+    },
+    {
+      "slug": "mcp_so",
+      "url": "https://mcp.so",
+      "name": "MCP Servers for Claude, Cursor & AI Agents",
+      "http_status": 200,
+      "scanned_at": "2026-12-23T17:52:46.476634+00:00",
+      "score": 83,
+      "grade": "A",
+      "status": "Agent-Ready",
+      "pillars": {
+        "discovery": {
+          "score": 20,
+          "max": 20
+        },
+        "structure": {
+          "score": 8,
+          "max": 25
+        },
+        "trust": {
+          "score": 20,
+          "max": 20
+        },
+        "commerce": {
+          "score": 15,
+          "max": 15
+        },
+        "clarity": {
+          "score": 20,
+          "max": 20
+        }
+      },
+      "missing": [
+        "Valid /spec.json manifest",
+        "Agent card (/.well-known/agent.json)"
+      ]
+    },
+    {
+      "slug": "x402-list_com",
+      "url": "https://x402-list.com",
+      "name": "x402 Directory: Services & APIs that accept x402 payments",
+      "http_status": 200,
+      "scanned_at": "2026-12-23T17:51:34.671631+00:00",
+      "score": 83,
+      "grade": "A",
+      "status": "Agent-Ready",
+      "pillars": {
+        "discovery": {
+          "score": 20,
+          "max": 20
+        },
+        "structure": {
+          "score": 8,
+          "max": 25
+        },
+        "trust": {
+          "score": 20,
+          "max": 20
+        },
+        "commerce": {
+          "score": 15,
+          "max": 15
+        },
+        "clarity": {
+          "score": 20,
+          "max": 20
+        }
+      },
+      "missing": [
+        "Valid /spec.json manifest",
+        "Agent card (/.well-known/agent.json)"
+      ]
+    },
+    {
+      "slug": "kiosqai",
+      "url": "https://kiosqai.com",
+      "name": "Kiosq AI (kiosqai)",
+      "http_status": 200,
+      "scanned_at": "2026-12-23T16:27:52.666406+00:00",
+      "score": 79,
+      "grade": "B",
+      "status": "Mostly Ready",
+      "pillars": {
+        "discovery": {
+          "score": 16,
+          "max": 20
+        },
+        "structure": {
+          "score": 8,
+          "max": 25
+        },
+        "trust": {
+          "score": 20,
+          "max": 20
+        },
+        "commerce": {
+          "score": 15,
+          "max": 15
+        },
+        "clarity": {
+          "score": 20,
+          "max": 20
+        }
+      },
+      "missing": [
+        "llms-full.txt or SPEC.md",
+        "Valid /spec.json manifest",
+        "Agent card (/.well-known/agent.json)"
+      ]
+    },
+    {
+      "slug": "x402tools",
+      "url": "https://x402tools.com",
+      "name": "x402 Tools - AI agents that get paid per call",
+      "http_status": 200,
+      "scanned_at": "2026-12-23T16:27:46.091434+00:00",
+      "score": 79,
+      "grade": "B",
+      "status": "Mostly Ready",
+      "pillars": {
+        "discovery": {
+          "score": 16,
+          "max": 20
+        },
+        "structure": {
+          "score": 8,
+          "max": 25
+        },
+        "trust": {
+          "score": 20,
+          "max": 20
+        },
+        "commerce": {
+          "score": 15,
+          "max": 15
+        },
+        "clarity": {
+          "score": 20,
+          "max": 20
+        }
+      },
+      "missing": [
+        "llms-full.txt or SPEC.md",
+        "Valid /spec.json manifest",
+        "Agent card (/.well-known/agent.json)"
+      ]
+    },
+    {
+      "slug": "glama_ai",
+      "url": "https://glama.ai",
+      "name": "The MCP Server Registry, Inspector & Gateway",
+      "http_status": 200,
+      "scanned_at": "2026-12-23T17:53:35.301271+00:00",
+      "score": 73,
+      "grade": "B",
+      "status": "Mostly Ready",
+      "pillars": {
+        "discovery": {
+          "score": 16,
+          "max": 20
+        },
+        "structure": {
+          "score": 8,
+          "max": 25
+        },
+        "trust": {
+          "score": 20,
+          "max": 20
+        },
+        "commerce": {
+          "score": 9,
+          "max": 15
+        },
+        "clarity": {
+          "score": 20,
+          "max": 20
+        }
+      },
+      "missing": [
+        "llms-full.txt or SPEC.md",
+        "Valid /spec.json manifest",
+        "Agent card (/.well-known/agent.json)",
+        "Payment rail / x402 declaration"
+      ]
+    },
+    {
+      "slug": "x402_new",
+      "url": "https://x402.new",
+      "name": "x402.new",
+      "http_status": 200,
+      "scanned_at": "2026-12-23T17:52:21.486620+00:00",
+      "score": 72,
+      "grade": "B",
+      "status": "Mostly Ready",
+      "pillars": {
+        "discovery": {
+          "score": 16,
+          "max": 20
+        },
+        "structure": {
+          "score": 8,
+          "max": 25
+        },
+        "trust": {
+          "score": 17,
+          "max": 20
+        },
+        "commerce": {
+          "score": 11,
+          "max": 15
+        },
+        "clarity": {
+          "score": 20,
+          "max": 20
+        }
+      },
+      "missing": [
+        "llms-full.txt or SPEC.md",
+        "Valid /spec.json manifest",
+        "Agent card (/.well-known/agent.json)",
+        "Verifiable / on-chain identity hint",
+        "Turnaround / SLA / limit clarity"
+      ]
+    },
+    {
+      "slug": "8004build",
+      "url": "https://8004build.com",
+      "name": "Build ERC-8004 Agent + x402 Paywall",
+      "http_status": 200,
+      "scanned_at": "2026-12-23T16:27:24.248650+00:00",
+      "score": 71,
+      "grade": "B",
+      "status": "Mostly Ready",
+      "pillars": {
+        "discovery": {
+          "score": 8,
+          "max": 20
+        },
+        "structure": {
+          "score": 8,
+          "max": 25
+        },
+        "trust": {
+          "score": 20,
+          "max": 20
+        },
+        "commerce": {
+          "score": 15,
+          "max": 15
+        },
+        "clarity": {
+          "score": 20,
+          "max": 20
+        }
+      },
+      "missing": [
+        "llms.txt index",
+        "llms-full.txt or SPEC.md",
+        "Valid /spec.json manifest",
+        "Agent card (/.well-known/agent.json)"
+      ]
+    },
+    {
+      "slug": "8004scan",
+      "url": "https://8004scan.io",
+      "name": "8004scan",
+      "http_status": 200,
+      "scanned_at": "2026-12-23T16:28:02.618796+00:00",
+      "score": 71,
+      "grade": "B",
+      "status": "Mostly Ready",
+      "pillars": {
+        "discovery": {
+          "score": 8,
+          "max": 20
+        },
+        "structure": {
+          "score": 8,
+          "max": 25
+        },
+        "trust": {
+          "score": 20,
+          "max": 20
+        },
+        "commerce": {
+          "score": 15,
+          "max": 15
+        },
+        "clarity": {
+          "score": 20,
+          "max": 20
+        }
+      },
+      "missing": [
+        "llms.txt index",
+        "llms-full.txt or SPEC.md",
+        "Valid /spec.json manifest",
+        "Agent card (/.well-known/agent.json)"
+      ]
+    },
+    {
+      "slug": "pulsemcp_com",
+      "url": "https://pulsemcp.com",
+      "name": "PulseMCP",
+      "http_status": 200,
+      "scanned_at": "2026-12-23T17:53:12.632593+00:00",
+      "score": 69,
+      "grade": "B",
+      "status": "Mostly Ready",
+      "pillars": {
+        "discovery": {
+          "score": 16,
+          "max": 20
+        },
+        "structure": {
+          "score": 4,
+          "max": 25
+        },
+        "trust": {
+          "score": 20,
+          "max": 20
+        },
+        "commerce": {
+          "score": 9,
+          "max": 15
+        },
+        "clarity": {
+          "score": 20,
+          "max": 20
+        }
+      },
+      "missing": [
+        "llms-full.txt or SPEC.md",
+        "Valid /spec.json manifest",
+        "Agent card (/.well-known/agent.json)",
+        "OpenAPI or JSON-LD schema",
+        "Payment rail / x402 declaration"
+      ]
+    },
+    {
+      "slug": "aifimap",
+      "url": "https://aifimap.com",
+      "name": "AIFI Map",
+      "http_status": 200,
+      "scanned_at": "2026-12-23T16:27:58.500080+00:00",
+      "score": 65,
+      "grade": "B",
+      "status": "Mostly Ready",
+      "pillars": {
+        "discovery": {
+          "score": 8,
+          "max": 20
+        },
+        "structure": {
+          "score": 8,
+          "max": 25
+        },
+        "trust": {
+          "score": 20,
+          "max": 20
+        },
+        "commerce": {
+          "score": 9,
+          "max": 15
+        },
+        "clarity": {
+          "score": 20,
+          "max": 20
+        }
+      },
+      "missing": [
+        "llms.txt index",
+        "llms-full.txt or SPEC.md",
+        "Valid /spec.json manifest",
+        "Agent card (/.well-known/agent.json)",
+        "Payment rail / x402 declaration"
+      ]
+    },
+    {
+      "slug": "smithery_ai",
+      "url": "https://smithery.ai",
+      "name": "Smithery \u00b7 MCP servers, now part of Arcade Zoom Slack Gmail Google Calendar Notion Linear Jira Salesforce HubSpot Google Drive Outlook Mail Github Stripe Zoom",
+      "http_status": 200,
+      "scanned_at": "2026-12-23T17:53:50.898567+00:00",
+      "score": 53,
+      "grade": "C",
+      "status": "Partial \u2014 Easy Wins Missing",
+      "pillars": {
+        "discovery": {
+          "score": 8,
+          "max": 20
+        },
+        "structure": {
+          "score": 4,
+          "max": 25
+        },
+        "trust": {
+          "score": 16,
+          "max": 20
+        },
+        "commerce": {
+          "score": 9,
+          "max": 15
+        },
+        "clarity": {
+          "score": 16,
+          "max": 20
+        }
+      },
+      "missing": [
+        "llms.txt index",
+        "llms-full.txt or SPEC.md",
+        "Valid /spec.json manifest",
+        "Agent card (/.well-known/agent.json)",
+        "OpenAPI or JSON-LD schema",
+        "Ownership & contact signals",
+        "Payment rail / x402 declaration",
+        "Clear primary action (CTA)"
+      ]
+    },
+    {
+      "slug": "8004agents_ai",
+      "url": "https://8004agents.ai",
+      "name": "ERC-8004 Explorer & News - Multichain AI Agent Directory",
+      "http_status": 200,
+      "scanned_at": "2026-12-23T17:52:12.606668+00:00",
+      "score": 43,
+      "grade": "D",
+      "status": "Weak Agent Visibility",
+      "pillars": {
+        "discovery": {
+          "score": 4,
+          "max": 20
+        },
+        "structure": {
+          "score": 4,
+          "max": 25
+        },
+        "trust": {
+          "score": 12,
+          "max": 20
+        },
+        "commerce": {
+          "score": 11,
+          "max": 15
+        },
+        "clarity": {
+          "score": 12,
+          "max": 20
+        }
+      },
+      "missing": [
+        "llms.txt index",
+        "llms-full.txt or SPEC.md",
+        "sitemap.xml present",
+        "Valid /spec.json manifest",
+        "Agent card (/.well-known/agent.json)",
+        "Clean semantic HTML",
+        "Source, docs, or proof links",
+        "Ownership & contact signals",
+        "Turnaround / SLA / limit clarity",
+        "Scannable structure",
+        "Clear primary action (CTA)"
+      ]
+    }
+  ]
+}
