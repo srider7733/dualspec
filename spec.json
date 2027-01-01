@@ -11,7 +11,11 @@
     "docs": "./SPEC.md",
     "scanner_cli": "./scanner.py",
     "agent_card": "./.well-known/agent.json",
-    "api": null,
+    "api": "https://dualspec-x402.dualspec-api.workers.dev",
+    "x402_scan": "https://dualspec-x402.dualspec-api.workers.dev/api/scan?url={target_url}",
+    "x402_demo": "https://dualspec-x402.dualspec-api.workers.dev/api/demo",
+    "x402_catalog": "https://dualspec-x402.dualspec-api.workers.dev/.well-known/x402",
+    "badge_api": "https://dualspec-x402.dualspec-api.workers.dev/api/badge?score=90&grade=S&label=DualSpec",
     "openapi": null,
     "mcp": null
   },
@@ -28,8 +32,11 @@
     "currency": "USDC",
     "networks": ["base", "arbitrum", "optimism"],
     "preferred_network": "base",
-    "x402_enabled": false,
-    "x402_planned": true,
+    "x402_enabled": true,
+    "x402_endpoint": "https://dualspec-x402.dualspec-api.workers.dev/api/scan?url={target_url}",
+    "x402_price_usdc": "0.05",
+    "x402_network": "eip155:8453",
+    "x402_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     "receiving_wallet": "0x29CCa301Bf25F8e7640c326dB34BB32B2Ad49c0c",
     "tiers": [
       {
