@@ -4,6 +4,7 @@
 > An open standard (MIT / CC0), deterministic **0–100 Agent-Readiness Score**, zero-dependency Python CLI scanner, and **Interactive Living Spec** format for AI-agent, Web3, and SaaS websites.
 
 - **Live Site:** [https://srider7733.github.io/dualspec/](https://srider7733.github.io/dualspec/)
+- **Live x402 v2 Pay-Per-Scan API ($0.05 USDC on Base):** `https://dualspec-x402.dualspec-api.workers.dev/api/scan?url=https://example.com` ([demo](https://dualspec-x402.dualspec-api.workers.dev/api/demo) · [catalog](https://dualspec-x402.dualspec-api.workers.dev/.well-known/x402))
 - **Open Specification:** [`SPEC.md`](./SPEC.md)
 - **Live Public Benchmark (13 AI/x402/MCP sites):** [`benchmarks/README.md`](./benchmarks/README.md) · [`benchmarks/v0.1-dec2026.json`](./benchmarks/v0.1-dec2026.json)
 - **Machine Manifests (dogfooded):** [`llms.txt`](./llms.txt) · [`spec.json`](./spec.json) · [`.well-known/agent.json`](./.well-known/agent.json)
