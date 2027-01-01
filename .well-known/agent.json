@@ -19,8 +19,14 @@
     "preferred_currency": "USDC",
     "preferred_network": "base",
     "supported_networks": ["base", "arbitrum", "optimism"],
-    "x402": false,
-    "notes": "Fixed-price service tiers starting at $49 USDC on Base/Arbitrum/Optimism (0x29CCa301Bf25F8e7640c326dB34BB32B2Ad49c0c). Never send funds without verifying the invoice/wallet address directly."
+    "x402": true,
+    "x402Version": 2,
+    "network": "eip155:8453",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "payTo": "0x29CCa301Bf25F8e7640c326dB34BB32B2Ad49c0c",
+    "scan_endpoint": "https://dualspec-x402.dualspec-api.workers.dev/api/scan?url={target_url}",
+    "price_usdc": "0.05",
+    "notes": "Live x402 v2 pay-per-scan API ($0.05 USDC on Base mainnet) plus fixed-price service tiers starting at $49 USDC."
   },
   "contact": {
     "x": "https://x.com/Ca_Sp_Er_",
