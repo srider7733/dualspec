@@ -25,7 +25,10 @@ DualSpec helps Web3 protocols, AI agent builders, and SaaS teams replace static,
 ## Contact & Payment
 
 - Payment rail: USDC on Base (preferred, sub-cent gas), Arbitrum, or Optimism.
-- x402 status: Ready for per-call audit endpoint integration (in roadmap).
+- x402 status: **LIVE (v2)** — `GET https://dualspec-x402.dualspec-api.workers.dev/api/scan?url=https://example.com` ($0.05 USDC on Base mainnet `eip155:8453`).
+- Free demo: `https://dualspec-x402.dualspec-api.workers.dev/api/demo`
+- Free SVG badge: `https://dualspec-x402.dualspec-api.workers.dev/api/badge?score=90&grade=S&label=DualSpec`
+- x402 catalog: `https://dualspec-x402.dualspec-api.workers.dev/.well-known/x402`
 - Contact: X [@Ca_Sp_Er_](https://x.com/Ca_Sp_Er_)
 - Receiving wallet (USDC on Base / Arbitrum / Optimism): `0x29CCa301Bf25F8e7640c326dB34BB32B2Ad49c0c`
 - License: MIT / CC0 open standard.
